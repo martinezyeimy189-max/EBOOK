@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INQUEBRANTABLE – El Arte de Reconstruirse Desde las Cenizas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-dark: #8B6914;
+    --cream: #FAF7F2;
+    --dark: #1A1209;
+    --text: #2C2416;
+    --text-muted: #6B5D4A;
+    --accent: #7A3B3B;
+    --line: #DDD0B8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.85;
+  }
+
+  /* ─── PORTADA ─── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1A1209 0%, #2E1F0B 45%, #1A1209 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-ornament {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    margin-bottom: 28px;
+    opacity: 0.85;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 10vw, 96px);
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 6px;
+    line-height: 1.05;
+    margin-bottom: 6px;
+    text-shadow: 0 4px 30px rgba(201,168,76,0.3);
+  }
+
+  .cover-line {
+    width: 80px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto;
+    opacity: 0.7;
+  }
+
+  .cover-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(16px, 3vw, 22px);
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    margin-bottom: 50px;
+    opacity: 0.9;
+  }
+
+  .cover-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto 48px;
+  }
+
+  .cover-card {
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 6px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cover-card img {
+    width: 100%;
+    max-width: 120px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+    opacity: 0.9;
+  }
+
+  .cover-card-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .cover-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(13px, 2vw, 16px);
+    color: rgba(232,213,163,0.75);
+    max-width: 420px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .cover-author {
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .cover-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(201,168,76,0.3);
+    font-size: 20px;
+    letter-spacing: 6px;
+  }
+
+  /* ─── TABLA DE CONTENIDOS ─── */
+  .toc-section {
+    background: #FFFFF8;
+    padding: 90px 40px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 42px;
+    padding-bottom: 22px;
+    border-bottom: 2px solid var(--gold-light);
+  }
+
+  .toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .toc-item:last-child { border-bottom: none; }
+
+  .toc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--gold-light);
+    min-width: 52px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .toc-info {
+    flex: 1;
+    padding-left: 8px;
+  }
+
+  .toc-chapter {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .toc-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .toc-line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin: 0 14px;
+    align-self: center;
+    min-width: 20px;
+  }
+
+  /* ─── CAPÍTULO ─── */
+  .chapter {
+    padding: 90px 40px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .chapter:nth-child(odd) { background: var(--cream); }
+  .chapter:nth-child(even) { background: #FFFFF8; }
+
+  .chapter-header {
+    max-width: 720px;
+    margin: 0 auto 50px;
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 50px;
+    align-items: start;
+  }
+
+  .chapter-meta { }
+
+  .chapter-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: -8px;
+  }
+
+  .chapter-divider {
+    width: 50px;
+    height: 3px;
+    background: var(--gold);
+    margin: 14px 0 18px;
+  }
+
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .chapter-question {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-light);
+  }
+
+  .chapter-img-wrap {
+    position: relative;
+  }
+
+  .chapter-img-wrap img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    box-shadow: 0 8px 32px rgba(26,18,9,0.18);
+  }
+
+  .chapter-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px rgba(201,168,76,0.2);
+  }
+
+  .chapter-body {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .chapter-body p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text);
+    margin-bottom: 22px;
+  }
+
+  .chapter-body p:last-child { margin-bottom: 0; }
+
+  .chapter-quote {
+    margin: 38px 0;
+    padding: 28px 36px;
+    background: linear-gradient(135deg, #1A1209 0%, #2E1F0B 100%);
+    border-radius: 8px;
+    border-left: 4px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chapter-quote::before {
+    content: '\201C';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .chapter-quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--gold-light) !important;
+    line-height: 1.7;
+    margin: 0 !important;
+    position: relative;
+  }
+
+  /* ─── CIERRE ─── */
+  .closing {
+    background: linear-gradient(160deg, #1A1209 0%, #2E1F0B 100%);
+    padding: 100px 40px;
+    text-align: center;
+  }
+
+  .closing-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .closing-ornament {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    margin-bottom: 24px;
+    opacity: 0.8;
+  }
+
+  .closing-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  .closing-line {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 22px auto;
+    opacity: 0.7;
+  }
+
+  .closing-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: rgba(232,213,163,0.85);
+    line-height: 1.85;
+    margin-bottom: 40px;
+  }
+
+  .closing-author {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.65;
+    font-family: 'Lato', sans-serif;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 700px) {
+    .cover-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .chapter-header { grid-template-columns: 1fr; }
+    .chapter-img-wrap { order: -1; }
+    .chapter-img-wrap img { height: 200px; }
+    .toc-section, .chapter, .closing { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PORTADA
+═══════════════════════════════════════════ -->
+<section class="cover">
+  <p class="cover-ornament">Desarrollo Personal &nbsp;·&nbsp; Resiliencia &nbsp;·&nbsp; Renacimiento</p>
+
+  <h1 class="cover-title">INQUEBRANTABLE</h1>
+  <div class="cover-line"></div>
+  <p class="cover-subtitle">El Arte de Reconstruirse Desde las Cenizas</p>
+
+  <div class="cover-grid">
+    <div class="cover-card">
+      <img src="https://static-us-img.skywork.ai/prod/nexus/1777038211/cropped_image_1_1777038211461449155.jpg" alt="Supera tus límites">
+      <span class="cover-card-label">Supera tus límites</span>
+    </div>
+    <div class="cover-card">
+      <img src="https://static-us-img.skywork.ai/prod/nexus/1777038211/cropped_image_3_1777038211462752501.jpg" alt="Transforma tu dolor">
+      <span class="cover-card-label">Transforma tu dolor</span>
+    </div>
+    <div class="cover-card">
+      <img src="https://static-us-img.skywork.ai/prod/nexus/1777038211/cropped_image_5_1777038211463980733.jpg" alt="Fortalece tu mente">
+      <span class="cover-card-label">Fortalece tu mente</span>
+    </div>
+    <div class="cover-card">
+      <img src="https://static-us-img.skywork.ai/prod/nexus/1777038211/cropped_image_7_1777038211465770734.jpg" alt="Crea tu nueva historia">
+      <span class="cover-card-label">Crea tu nueva historia</span>
+    </div>
+  </div>
+
+  <p class="cover-tagline">"No se trata de lo que te pasó,<br>sino de cómo decides levantarte."</p>
+  <p class="cover-author">Por Yeimy Yineth Martínez Quiroga</p>
+  <span class="cover-dots">· · ·</span>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     TABLA DE CONTENIDOS
+═══════════════════════════════════════════ -->
+<section class="toc-section">
+  <div class="section-inner">
+    <p class="section-label">Contenido</p>
+    <h2 class="section-title">Tu Camino Hacia la Transformación</h2>
+
+    <ul class="toc-list">
+      <li class="toc-item">
+        <span class="toc-num">01</span>
+        <div class="toc-info">
+          <div class="toc-chapter">El Peso del Silencio y el Vacío del Abandono</div>
+          <div class="toc-desc">El vacío del abandono y el camino hacia la luz</div>
+        </div>
+      </li>
+      <li class="toc-item">
+        <span class="toc-num">02</span>
+        <div class="toc-info">
+          <div class="toc-chapter">El Asfalto Como Maestro</div>
+          <div class="toc-desc">Lecciones de la calle y la resiliencia</div>
+        </div>
+      </li>
+      <li class="toc-item">
+        <span class="toc-num">03</span>
+        <div class="toc-info">
+          <div class="toc-chapter">Tomar el Mando: De Víctima a Responsable</div>
+          <div class="toc-desc">Cómo transformar el dolor en combustible para tu vida</div>
+        </div>
+      </li>
+      <li class="toc-item">
+        <span class="toc-num">04</span>
+        <div class="toc-info">
+          <div class="toc-chapter">El Santuario de la Soledad</div>
+          <div class="toc-desc">Aprender a valorarte y cultivar tu paz interior</div>
+        </div>
+      </li>
+      <li class="toc-item">
+        <span class="toc-num">05</span>
+        <div class="toc-info">
+          <div class="toc-chapter">Mis No Negociables: El Escudo del Respeto</div>
+          <div class="toc-desc">Por qué establecer límites es un acto de amor propio</div>
+        </div>
+      </li>
+      <li class="toc-item">
+        <span class="toc-num">06</span>
+        <div class="toc-info">
+          <div class="toc-chapter">El Mejor de Mis Proyectos: YO</div>
+          <div class="toc-desc">Arquitecta de tu propia vida y destino</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CAPÍTULO 1
+═══════════════════════════════════════════ -->
+<article class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-meta">
+      <div class="chapter-num">01</div>
+      <div class="chapter-divider"></div>
+      <h2 class="chapter-title">El Peso del Silencio y el Vacío del Abandono</h2>
+      <p class="chapter-question">¿Cómo el silencio se convierte en una carga invisible?</p>
+    </div>
+    <div class="chapter-img-wrap">
+      <img src="https://static-us-img.skywork.ai/prod/nexus/1777038211/cropped_image_1_1777038211266979119.jpg" alt="El Peso del Silencio">
+    </div>
+  </div>
+
+  <div class="chapter-body">
+    <p>El abandono deja huellas profundas en el alma. No son cicatrices visibles, sino grietas internas que nos hacen cuestionar nuestro valor. Cuando quienes debían protegernos nos dejaron solos, aprendimos a cargar con un peso que nunca nos correspondió.</p>
+
+    <p>El silencio se convirtió en nuestro refugio y nuestra prisión. Callamos el dolor, tragamos las lágrimas y construimos muros para proteger un corazón que ya estaba roto. La depresión llegó como una sombra que oscureció cada rincón de nuestra existencia.</p>
+
+    <p>Pero aquí estás, leyendo estas palabras. Eso significa que algo dentro de ti se niega a rendirse. Esa chispa de luz que persiste en la oscuridad más profunda es tu verdadera esencia: <strong>inquebrantable</strong>.</p>
+
+    <blockquote class="chapter-quote">
+      <p>"El primer paso hacia la sanación es reconocer que el dolor que cargamos no define quiénes somos, sino quiénes tenemos el poder de convertirnos."</p>
+    </blockquote>
+
+    <p>El vacío del abandono puede transformarse en espacio para crecer. Las cenizas de lo que fuimos pueden nutrir las raíces de lo que estamos destinados a ser. Este camino no es lineal ni sencillo, pero cada paso que das hacia adelante es una victoria sobre todo lo que intentó detenerte.</p>
+  </div>
+</article>
+
+
+<!-- ══════════════════════════════════════════
+     CAPÍTULOS 2–6 (VISTA COMPLETA)
+═══════════════════════════════════════════ -->
+
+<!-- CAPÍTULO 2 -->
+<article class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-meta">
+      <div class="chapter-num">02</div>
+      <div class="chapter-divider"></div>
+      <h2 class="chapter-title">El Asfalto Como Maestro</h2>
+      <p class="chapter-question">¿Cómo la calle se convirtió en mi escuela de vida?</p>
+    </div>
+    <div class="chapter-img-wrap">
+      <img src="https://static-us-img.skywork.ai/prod/nexus/1777038211/cropped_image_1_1777038211349734371.jpg" alt="El Asfalto Como Maestro">
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p>Hubo noches en que el frío del pavimento era mi única compañía. El hambre se convirtió en un recordatorio constante de mi vulnerabilidad, pero también en un maestro implacable. Cada día en la calle me enseñó lecciones que ningún libro podría haberme dado: la importancia de la gratitud por lo más simple, la fuerza que emerge cuando crees que no te queda nada, y la dignidad que nadie puede arrebatarte si decides mantenerla.</p>
+    <p>El asfalto fue testigo de mis lágrimas más amargas, pero también de mi determinación más férrea. Aprendí a leer las calles, a encontrar refugio en lugares inesperados, a valorar un trozo de pan como si fuera un banquete. La resiliencia no nació de la comodidad; nació de la necesidad absoluta de sobrevivir.</p>
+    <blockquote class="chapter-quote">
+      <p>"En mis noches más oscuras, descubrí que la luz más poderosa viene de dentro. El frío del asfalto templó mi espíritu como el fuego templa el acero."</p>
+    </blockquote>
+    <p>Esa etapa me demostró que somos capaces de soportar mucho más de lo que imaginamos. La calle me despojó de todo lo superficial y me dejó únicamente con mi esencia: una mujer decidida a no rendirse jamás.</p>
+  </div>
+</article>
+
+<!-- CAPÍTULO 3 -->
+<article class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-meta">
+      <div class="chapter-num">03</div>
+      <div class="chapter-divider"></div>
+      <h2 class="chapter-title">Tomar el Mando: De Víctima a Responsable</h2>
+      <p class="chapter-question">¿Cómo transformar el dolor en combustible para tu vida?</p>
+    </div>
+    <div class="chapter-img-wrap">
+      <img src="https://static-us-img.skywork.ai/prod/nexus/1777038211/cropped_image_1_1777038211380265699.jpg" alt="Tomar el Mando">
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p>Hay un momento en la vida donde dejas de preguntarte "¿por qué me pasó esto?" y comienzas a preguntarte "¿qué voy a hacer con esto?". Ese instante marca el nacimiento de una nueva versión de ti misma. Tomar el mando significa dejar de ser pasajera en tu propia historia y sentarte en el asiento del conductor.</p>
+    <p>El dolor que experimenté no desapareció cuando decidí tomar responsabilidad, pero cambió su naturaleza. Dejó de ser una carga que me aplastaba para convertirse en el combustible que impulsaba cada uno de mis pasos. Cada cicatriz se transformó en un recordatorio de mi fortaleza, cada lágrima derramada en evidencia de mi capacidad de sentir profundamente.</p>
+    <blockquote class="chapter-quote">
+      <p>"No eres responsable de lo que te hicieron, pero sí eres responsable de tu sanación."</p>
+    </blockquote>
+    <p>Asumir el control no significa negar el pasado ni minimizar el sufrimiento. Significa reconocer que, aunque no elegiste tus circunstancias, puedes elegir tu respuesta ante ellas. Es entender que el poder de reconstruirte siempre ha estado en tus manos, esperando a que lo reclamaras.</p>
+    <p>Hoy te invito a que tomes las riendas de tu vida. El tiempo es tu recurso más valioso, y cada segundo que pasa es una oportunidad para dirigirte hacia donde realmente quieres estar.</p>
+  </div>
+</article>
+
+<!-- CAPÍTULO 4 -->
+<article class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-meta">
+      <div class="chapter-num">04</div>
+      <div class="chapter-divider"></div>
+      <h2 class="chapter-title">El Santuario de la Soledad</h2>
+      <p class="chapter-question">¿Por qué la soledad puede convertirse en tu mayor fortaleza?</p>
+    </div>
+    <div class="chapter-img-wrap">
+      <img src="https://static-us-img.skywork.ai/prod/nexus/1777038211/cropped_image_1_1777038211184190974.jpg" alt="El Santuario de la Soledad">
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p>La soledad no es un castigo, es un regalo. Durante años, huí del silencio porque me obligaba a enfrentar mis propios pensamientos. Pero cuando aprendí a estar conmigo misma, descubrí un santuario interior que nadie podía arrebatarme.</p>
+    <p>En ese espacio sagrado de quietud, comencé a escuchar mi voz verdadera. No la voz del miedo, ni la de las expectativas ajenas, sino la voz de mi esencia más pura. Aprendí que estar sola no significa estar vacía; significa tener espacio para llenarte de ti misma.</p>
+    <blockquote class="chapter-quote">
+      <p>"Tu propia compañía es el primer amor que debes cultivar."</p>
+    </blockquote>
+    <p>Valorarme fue un proceso de desaprender. Tuve que soltar la creencia de que mi valor dependía de la validación externa. Cada momento de soledad se convirtió en una oportunidad para conocerme más profundamente, para abrazar mis imperfecciones y celebrar mis fortalezas.</p>
+    <p>La paz interior no llega cuando las circunstancias son perfectas; llega cuando decides que mereces tranquilidad independientemente de lo que suceda afuera. Tu santuario interno es inquebrantable porque lo construyes tú misma, piedra por piedra, con cada acto de amor propio.</p>
+  </div>
+</article>
+
+<!-- CAPÍTULO 5 -->
+<article class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-meta">
+      <div class="chapter-num">05</div>
+      <div class="chapter-divider"></div>
+      <h2 class="chapter-title">Mis No Negociables: El Escudo del Respeto</h2>
+      <p class="chapter-question">¿Por qué establecer límites es un acto de amor propio?</p>
+    </div>
+    <div class="chapter-img-wrap">
+      <img src="https://static-us-img.skywork.ai/prod/nexus/1777038211/cropped_image_1_1777038211188668339.jpg" alt="Mis No Negociables">
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p>Aprendí que decir "no" no me hace mala persona; me hace una persona que se respeta. Durante años permití que otros cruzaran líneas que yo misma no sabía que existían. El dolor me enseñó a trazar fronteras sagradas, límites que protegen mi paz y mi dignidad.</p>
+    <p>Mis no negociables son mi escudo dorado. No negocio mi tranquilidad mental. No negocio mi tiempo con quien no lo valora. No negocio mi cuerpo, mis sueños ni mi voz. Estas no son paredes que me aíslan del mundo, sino filtros que me permiten elegir conscientemente quién merece entrar en mi vida.</p>
+    <p>Ser selectiva no es ser cruel; es ser sabia. Cada persona que permites en tu círculo íntimo tiene el poder de influir en tu energía, tus decisiones y tu futuro. Elige con intención. Rodéate de quienes te elevan, te respetan y celebran tu crecimiento.</p>
+    <blockquote class="chapter-quote">
+      <p>"El respeto propio es la raíz de toda disciplina. La primera persona que debe respetarte eres tú misma."</p>
+    </blockquote>
+    <p>Hoy me miro al espejo y veo a una mujer que ya no pide permiso para existir. Una mujer que sabe que su valor no depende de la validación externa. Una mujer inquebrantable.</p>
+  </div>
+</article>
+
+<!-- CAPÍTULO 6 -->
+<article class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-meta">
+      <div class="chapter-num">06</div>
+      <div class="chapter-divider"></div>
+      <h2 class="chapter-title">El Mejor de Mis Proyectos: YO</h2>
+      <p class="chapter-question">¿Cómo convertirte en la arquitecta de tu propia vida?</p>
+    </div>
+    <div class="chapter-img-wrap">
+      <img src="https://static-us-img.skywork.ai/prod/nexus/1777038211/cropped_image_1_1777038211290885992.jpg" alt="El Mejor de Mis Proyectos: YO">
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p>El proyecto más importante de tu vida no es tu carrera, tu casa o tus relaciones: eres <strong>TÚ</strong>. Cada decisión que tomas, cada límite que estableces, cada sueño que persigues, te convierte en la arquitecta de tu propio destino. Las metas cumplidas no son casualidad; son el resultado de creer en ti misma cuando nadie más lo hacía.</p>
+    <p>Mira hacia atrás y reconoce todo lo que has construido desde las cenizas. Cada cicatriz es evidencia de tu fortaleza. Cada lágrima derramada regó las semillas de tu transformación. Hoy no eres la misma persona que sobrevivió al abandono, al frío de las calles, al peso del silencio. Hoy eres una mujer que eligió reconstruirse.</p>
+    <blockquote class="chapter-quote">
+      <p>"El éxito no se mide en lo que tienes, sino en quién te has convertido a pesar de todo lo que viviste."</p>
+    </blockquote>
+    <p>Tu historia no termina aquí. Este es solo el comienzo de una vida diseñada con intención, propósito y amor propio. Eres inquebrantable porque decidiste serlo. Eres exitosa porque te negaste a rendirte. Eres la obra maestra que siempre mereciste ser.</p>
+  </div>
+</article>
+
+
+<!-- ══════════════════════════════════════════
+     CIERRE
+═══════════════════════════════════════════ -->
+<section class="closing">
+  <div class="closing-inner">
+    <p class="closing-ornament">· · · Mensaje Final · · ·</p>
+    <h2 class="closing-title">ERES INQUEBRANTABLE</h2>
+    <div class="closing-line"></div>
+    <p class="closing-text">
+      Tu historia de transformación comienza hoy. Cada cicatriz que llevas es testimonio de tu fortaleza, cada lágrima derramada ha regado las semillas de tu renacimiento. No eres lo que te pasó, eres lo que elegiste hacer con ello. Levántate, porque el mundo necesita tu luz, tu historia y tu ejemplo de que siempre es posible reconstruirse desde las cenizas.
+    </p>
+    <p class="closing-author">Yeimy Yineth Martínez Quiroga</p>
+  </div>
+</section>
+
+</body>
+</html>
